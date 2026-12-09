@@ -42,6 +42,10 @@
     @apply mb-4 leading-relaxed;
   }
 
+  .prose a {
+    overflow-wrap: anywhere;
+  }
+
   .prose h2 {
     @apply mt-8 mb-4;
   }

@@ -4,7 +4,7 @@ import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: post,
@@ -20,7 +20,7 @@ const { Content } = await post.render();
 <BlogPostLayout post={post}>
   <Content />
   <NewsletterForm
-    title="Enjoyed this post?"
+    title=""
     description="Subscribe to get notified when I publish new articles."
   />
 </BlogPostLayout>

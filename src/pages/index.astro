@@ -4,7 +4,7 @@ import BlogPostCard from '../components/BlogPostCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog'))
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const description = 'Personal blog and thoughts on technology, software development, and life.';
@@ -14,7 +14,7 @@ const description = 'Personal blog and thoughts on technology, software developm
   <section class="mb-12">
     <h1 class="mb-4">Hi, I'm Bhavik</h1>
     <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">
-      Senior Data Scientist at Microsoft, working on applying AI for Microsoft's largest customers.
+      Principal Data Scientist at Microsoft, working on applying AI for Microsoft's largest customers.
     </p>
     <p class="text-lg text-gray-600 dark:text-gray-400">
       I write about applied data science and machine learning topics, AI strategy and any interesting prototype projects I work on.
